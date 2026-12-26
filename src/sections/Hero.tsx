@@ -1,5 +1,6 @@
-import { type MouseEvent, useEffect, useState } from 'react'
+import { type MouseEvent, useEffect, useRef, useState } from 'react'
 import {
+  animate,
   AnimatePresence,
   motion,
   useMotionTemplate,
@@ -68,26 +69,69 @@ function MiniBarcode() {
 }
 
 function DeveloperCard() {
-  const [isFlipped, setIsFlipped] = useState(false)
+  const [rotationY, setRotationY] = useState(0)
+  const hasClickedRef = useRef(false)
 
+  const flipY = useMotionValue(0)
   const mouseX = useMotionValue(0.5)
   const mouseY = useMotionValue(0.5)
 
   const smoothX = useSpring(mouseX, { stiffness: 180, damping: 22, mass: 0.45 })
   const smoothY = useSpring(mouseY, { stiffness: 180, damping: 22, mass: 0.45 })
 
-  const rotateX = useTransform(smoothY, [0, 1], [10, -10])
-  const rotateY = useTransform(smoothX, [0, 1], [-10, 10])
+  const tiltX = useTransform(smoothY, [0, 1], [10, -10])
+  const tiltY = useTransform(smoothX, [0, 1], [-10, 10])
+  const combinedRotateY = useTransform([flipY, tiltY], ([base, tilt]) => {
+    return Number(base) + Number(tilt)
+  })
 
   const glareX = useTransform(smoothX, [0, 1], [0, 100])
   const glareY = useTransform(smoothY, [0, 1], [0, 100])
   const glareBackground = useMotionTemplate`radial-gradient(320px circle at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.13), rgba(0, 102, 255, 0.1) 40%, transparent 72%)`
 
+  useEffect(() => {
+    const timerId = window.setTimeout(() => {
+      if (!hasClickedRef.current) {
+        setRotationY(360)
+      }
+    }, 500)
+
+    return () => {
+      window.clearTimeout(timerId)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (rotationY === 0) {
+      return
+    }
+
+    const controls = hasClickedRef.current
+      ? animate(flipY, rotationY, {
+          type: 'spring',
+          stiffness: 260,
+          damping: 24,
+          mass: 0.8,
+        })
+      : animate(flipY, rotationY, {
+          duration: 1.4,
+          ease: [0.22, 1, 0.36, 1],
+        })
+
+    return () => {
+      controls.stop()
+    }
+  }, [flipY, rotationY])
+
   const handleToggleFlip = () => {
-    setIsFlipped((current) => !current)
+    hasClickedRef.current = true
+    setRotationY((prev) => prev + 180)
   }
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
+    if (!window.matchMedia('(hover: hover)').matches) {
+      return
+    }
     const rect = event.currentTarget.getBoundingClientRect()
     const x = (event.clientX - rect.left) / rect.width
     const y = (event.clientY - rect.top) / rect.height
@@ -99,6 +143,8 @@ function DeveloperCard() {
     mouseX.set(0.5)
     mouseY.set(0.5)
   }
+
+  const isFlipped = Math.round(rotationY / 180) % 2 !== 0
 
   return (
     <motion.div
@@ -125,51 +171,32 @@ function DeveloperCard() {
         }}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        style={{ isolation: 'isolate' }}
-        className="group relative z-10 w-full cursor-pointer select-none [perspective:1200px] focus-visible:outline-none"
+        style={{ perspective: 1200, WebkitPerspective: 1200 }}
+        className="group relative z-10 w-full cursor-pointer select-none focus-visible:outline-none"
       >
         <motion.div
-          animate={{
-            y: [0, -12, 0],
-            rotateY: [-4, 4, -4],
-            rotateX: [2, -2, 2],
-          }}
+          animate={{ y: [0, -12, 0] }}
           transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-          style={{
-            transformPerspective: 1200,
-            transformStyle: 'preserve-3d',
-          }}
+          style={{ perspective: 1200, WebkitPerspective: 1200 }}
           className="relative w-full will-change-transform"
         >
           <motion.div
             style={{
-              rotateX,
-              rotateY,
+              rotateX: tiltX,
+              rotateY: combinedRotateY,
               transformStyle: 'preserve-3d',
+              WebkitTransformStyle: 'preserve-3d',
             }}
             className="relative w-full will-change-transform"
           >
-            <motion.div
-              initial={{ rotateY: 0 }}
-              animate={{ rotateY: 360 }}
-              transition={{ delay: 0.5, duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-              style={{ transformStyle: 'preserve-3d' }}
-              className="relative w-full will-change-transform"
+            <div
+              style={{
+                transform: 'rotateY(0deg) translateZ(1px)',
+                backfaceVisibility: 'hidden',
+                WebkitBackfaceVisibility: 'hidden',
+              }}
+              className="relative overflow-hidden rounded-3xl border border-white/10 bg-zinc-950/95 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.65)] transition-colors duration-300 group-hover:border-rose-500/40 sm:p-7"
             >
-              <motion.div
-                animate={{ rotateY: isFlipped ? 180 : 0 }}
-                transition={{ type: 'spring', stiffness: 260, damping: 24, mass: 0.8 }}
-                style={{ transformStyle: 'preserve-3d' }}
-                className="relative w-full will-change-transform"
-              >
-                <div
-                  style={{
-                    transform: 'translateZ(1px)',
-                    backfaceVisibility: 'hidden',
-                    WebkitBackfaceVisibility: 'hidden',
-                  }}
-                  className="relative overflow-hidden rounded-3xl border border-white/10 bg-zinc-950/95 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.65)] transition-colors duration-300 group-hover:border-rose-500/40 sm:p-7"
-                >
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2px] bg-gradient-to-r from-rose-500 via-blue-500 to-sky-400"
@@ -319,8 +346,6 @@ function DeveloperCard() {
                 </span>
               </div>
             </div>
-              </motion.div>
-            </motion.div>
           </motion.div>
         </motion.div>
       </div>
