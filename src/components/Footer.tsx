@@ -22,7 +22,7 @@ export function Footer({ onNavigate }: FooterProps) {
   }
 
   return (
-    <footer className="w-full border-t border-white/10 bg-[#09090b]/80 px-6 py-8 backdrop-blur-md sm:px-8 lg:px-12">
+    <footer className="w-full border-t border-white/10 bg-[#09090b]/95 px-6 py-8 sm:px-8 md:bg-[#09090b]/80 md:backdrop-blur-md lg:px-12">
       <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
         <div className="flex flex-col items-center gap-1.5 text-xs text-zinc-400 sm:flex-row sm:gap-4">
           <span className="font-medium text-zinc-300">© 2026 Matías Quezada</span>

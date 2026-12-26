@@ -118,18 +118,18 @@ export function Contact() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-1/4 -z-10 h-[24rem] w-[32rem] rounded-full bg-blue-600/15 blur-3xl"
+        className="pointer-events-none absolute bottom-0 right-1/4 -z-10 hidden h-[24rem] w-[32rem] rounded-full bg-blue-600/15 blur-3xl md:block"
       />
 
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="mx-auto grid w-full max-w-6xl grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10"
       >
         <div className="flex flex-col items-start lg:col-span-5">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-900/75 px-3.5 py-1 text-xs font-medium text-sky-400 backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-950/90 px-3.5 py-1 text-xs font-medium text-sky-400 md:bg-zinc-900/75 md:backdrop-blur-md">
             <Mail className="h-3.5 w-3.5" />
             <span>Contacto</span>
           </div>
@@ -154,7 +154,7 @@ export function Contact() {
               href={contactInfo.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between rounded-2xl border border-white/10 bg-zinc-950/80 px-4 py-3 text-sm font-medium text-zinc-200 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400/40 hover:text-white"
+              className="group flex items-center justify-between rounded-2xl border border-white/10 bg-zinc-950/90 px-4 py-3 text-sm font-medium text-zinc-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400/40 hover:text-white md:bg-zinc-950/80 md:backdrop-blur-md"
             >
               <span className="inline-flex items-center gap-2.5">
                 <GitBranch className="h-4 w-4 text-sky-400" />
@@ -167,7 +167,7 @@ export function Contact() {
               href={contactInfo.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between rounded-2xl border border-white/10 bg-zinc-950/80 px-4 py-3 text-sm font-medium text-zinc-200 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400/40 hover:text-white"
+              className="group flex items-center justify-between rounded-2xl border border-white/10 bg-zinc-950/90 px-4 py-3 text-sm font-medium text-zinc-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400/40 hover:text-white md:bg-zinc-950/80 md:backdrop-blur-md"
             >
               <span className="inline-flex items-center gap-2.5">
                 <Briefcase className="h-4 w-4 text-sky-400" />
@@ -179,7 +179,7 @@ export function Contact() {
         </div>
 
         <div className="lg:col-span-7">
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-zinc-950/85 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:p-8">
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-zinc-950/90 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.55)] sm:p-8 md:bg-zinc-950/85 md:backdrop-blur-lg">
             <AnimatePresence mode="wait">
               {submitted ? (
                 <motion.div

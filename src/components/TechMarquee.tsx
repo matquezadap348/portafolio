@@ -98,7 +98,7 @@ export function TechMarquee() {
       aria-label="Tecnologías principales"
       onMouseEnter={() => hoverTarget.set(0)}
       onMouseLeave={() => hoverTarget.set(1)}
-      className="relative w-full overflow-hidden border-y border-white/10 bg-zinc-950/55 py-5 backdrop-blur-sm"
+      className="relative w-full overflow-hidden border-y border-white/10 bg-zinc-950/90 py-5 md:bg-zinc-950/55 md:backdrop-blur-sm"
     >
       <div className="flex w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
         <motion.div style={{ x }} className="flex w-max will-change-transform">

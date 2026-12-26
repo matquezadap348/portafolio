@@ -159,18 +159,18 @@ export function StackAndCerts() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-1/3 -z-10 h-[24rem] w-[24rem] rounded-full bg-blue-600/15 blur-3xl"
+        className="pointer-events-none absolute left-0 top-1/3 -z-10 hidden h-[24rem] w-[24rem] rounded-full bg-blue-600/15 blur-3xl md:block"
       />
 
       <div className="mx-auto w-full max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="mb-12"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-900/75 px-3.5 py-1 text-xs font-medium text-sky-400 backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-950/90 px-3.5 py-1 text-xs font-medium text-sky-400 md:bg-zinc-900/75 md:backdrop-blur-md">
             <Cpu className="h-3.5 w-3.5" />
             <span>Habilidades & Formación</span>
           </div>
@@ -197,7 +197,7 @@ export function StackAndCerts() {
             <div
               role="tablist"
               aria-label="Selector de Tech Stack y Certificaciones"
-              className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-zinc-900/80 p-1.5 backdrop-blur-md"
+              className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-zinc-950/90 p-1.5 md:bg-zinc-900/80 md:backdrop-blur-md"
             >
               {tabs.map((tab) => {
                 const isActive = activeTab === tab.id
@@ -247,13 +247,13 @@ export function StackAndCerts() {
                     key={category.id}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
+                    viewport={{ once: true, amount: 'some' }}
                     transition={{
                       duration: 0.45,
                       delay: index * 0.06,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-zinc-950/80 p-6 shadow-[0_18px_50px_rgba(0,0,0,0.4)] backdrop-blur-md transition-colors duration-300 hover:border-blue-400/40"
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-zinc-950/90 p-6 shadow-[0_18px_50px_rgba(0,0,0,0.4)] transition-colors duration-300 hover:border-blue-400/40 md:bg-zinc-950/80 md:backdrop-blur-md"
                   >
                     <div>
                       <div className="flex items-center gap-3.5">
@@ -300,7 +300,7 @@ export function StackAndCerts() {
                     delay: index * 0.04,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-zinc-950/80 p-5 shadow-[0_14px_40px_rgba(0,0,0,0.4)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/40"
+                  className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-zinc-950/90 p-5 shadow-[0_14px_40px_rgba(0,0,0,0.4)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/40 md:bg-zinc-950/80 md:backdrop-blur-md"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">

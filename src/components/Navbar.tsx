@@ -86,7 +86,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
     >
       <nav
         aria-label="Navegación principal"
-        className="flex w-full max-w-md items-center justify-between gap-2 rounded-full border border-white/10 bg-zinc-900/75 px-3 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-md md:w-auto md:max-w-none md:justify-center"
+        className="flex w-full max-w-md items-center justify-between gap-2 rounded-full border border-white/10 bg-zinc-950/95 px-3 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.45)] md:w-auto md:max-w-none md:justify-center md:bg-zinc-900/75 md:backdrop-blur-md"
       >
         <a
           href="#hero"
@@ -147,7 +147,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.97 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-2.5 w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-zinc-950/95 p-2 shadow-[0_20px_60px_rgba(0,0,0,0.7)] backdrop-blur-xl md:hidden"
+            className="mt-2.5 w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-zinc-950/95 p-2 shadow-[0_20px_60px_rgba(0,0,0,0.7)] md:hidden"
           >
             <ul className="flex flex-col gap-1">
               {navItems.map((item) => {

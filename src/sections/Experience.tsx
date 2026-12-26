@@ -34,18 +34,18 @@ export function Experience() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-1/4 top-1/3 -z-10 h-[24rem] w-[28rem] rounded-full bg-blue-600/15 blur-3xl"
+        className="pointer-events-none absolute right-1/4 top-1/3 -z-10 hidden h-[24rem] w-[28rem] rounded-full bg-blue-600/15 blur-3xl md:block"
       />
 
       <div className="mx-auto w-full max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="mb-14"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-900/75 px-3.5 py-1 text-xs font-medium text-sky-400 backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-950/90 px-3.5 py-1 text-xs font-medium text-sky-400 md:bg-zinc-900/75 md:backdrop-blur-md">
             <History className="h-3.5 w-3.5" />
             <span>Trayectoria</span>
           </div>
@@ -90,7 +90,7 @@ export function Experience() {
                   <motion.div
                     initial={{ scale: 0.4, opacity: 0 }}
                     whileInView={{ scale: 1, opacity: 1 }}
-                    viewport={{ once: true, amount: 0.5 }}
+                    viewport={{ once: true, amount: 'some' }}
                     transition={{
                       duration: 0.4,
                       delay: index * 0.06,
@@ -107,7 +107,7 @@ export function Experience() {
                   <motion.div
                     initial={{ opacity: 0, x: -16 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, amount: 0.35 }}
+                    viewport={{ once: true, amount: 'some' }}
                     transition={{
                       duration: 0.5,
                       delay: index * 0.06,
@@ -123,13 +123,13 @@ export function Experience() {
                   <motion.article
                     initial={{ opacity: 0, x: 24 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
+                    viewport={{ once: true, amount: 'some' }}
                     transition={{
                       duration: 0.55,
                       delay: index * 0.07,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="group relative overflow-hidden rounded-3xl border border-white/10 bg-zinc-950/80 p-6 shadow-[0_18px_50px_rgba(0,0,0,0.42)] backdrop-blur-md transition-colors duration-300 hover:border-blue-400/40 md:ml-4"
+                    className="group relative overflow-hidden rounded-3xl border border-white/10 bg-zinc-950/90 p-6 shadow-[0_18px_50px_rgba(0,0,0,0.42)] transition-colors duration-300 hover:border-blue-400/40 md:ml-4 md:bg-zinc-950/80 md:backdrop-blur-md"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="flex items-start gap-3.5">

@@ -90,7 +90,7 @@ function DeveloperCard() {
 
     const timerId = window.setTimeout(() => {
       setRotationY((prev) => (prev === 0 ? 360 : prev))
-    }, 350)
+    }, 600)
 
     return () => {
       window.clearTimeout(timerId)
@@ -129,7 +129,7 @@ function DeveloperCard() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-4 z-0 rounded-[2rem] bg-gradient-to-tr from-rose-600/20 via-blue-600/18 to-sky-500/15 opacity-80 blur-2xl"
+        className="pointer-events-none absolute -inset-4 z-0 hidden rounded-[2rem] bg-gradient-to-tr from-rose-600/20 via-blue-600/18 to-sky-500/15 opacity-80 blur-2xl md:block"
       />
 
       <div
@@ -145,8 +145,12 @@ function DeveloperCard() {
         }}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        style={{ perspective: 1200, WebkitPerspective: 1200 }}
-        className="group relative z-10 w-full cursor-pointer select-none focus-visible:outline-none"
+        style={{
+          perspective: 1200,
+          WebkitPerspective: 1200,
+          WebkitTapHighlightColor: 'transparent',
+        }}
+        className="group relative z-10 w-full cursor-pointer select-none touch-manipulation focus-visible:outline-none"
       >
         <motion.div
           animate={{ y: [0, -12, 0] }}
@@ -166,6 +170,7 @@ function DeveloperCard() {
               rotateX: tiltX,
               transformStyle: 'preserve-3d',
               WebkitTransformStyle: 'preserve-3d',
+              willChange: 'transform',
             }}
             className="relative w-full will-change-transform"
           >
@@ -367,7 +372,7 @@ export function Hero({ onNavigate }: HeroProps) {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/3 -z-10 h-[28rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-blue-600/18 via-sky-500/10 to-transparent blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-1/3 -z-10 hidden h-[28rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-blue-600/18 via-sky-500/10 to-transparent blur-3xl md:block"
       />
 
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-10">
@@ -376,7 +381,7 @@ export function Hero({ onNavigate }: HeroProps) {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-zinc-900/80 px-4 py-1.5 text-xs font-medium text-zinc-300 backdrop-blur-sm sm:text-sm"
+            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-zinc-950/90 px-4 py-1.5 text-xs font-medium text-zinc-300 sm:text-sm md:bg-zinc-900/80 md:backdrop-blur-sm"
           >
             <span className="relative flex h-2.5 w-2.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-75" />

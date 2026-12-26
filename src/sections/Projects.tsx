@@ -24,18 +24,18 @@ export function Projects() {
       <motion.div
         aria-hidden="true"
         style={{ y: ambientY }}
-        className="pointer-events-none absolute right-0 top-1/4 -z-10 h-[26rem] w-[26rem] rounded-full bg-gradient-to-tr from-rose-600/12 via-blue-600/14 to-transparent blur-3xl"
+        className="pointer-events-none absolute right-0 top-1/4 -z-10 hidden h-[26rem] w-[26rem] rounded-full bg-gradient-to-tr from-rose-600/12 via-blue-600/14 to-transparent blur-3xl md:block"
       />
 
       <div className="mx-auto w-full max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="mb-12"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-900/75 px-3.5 py-1 text-xs font-medium text-sky-400 backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-950/90 px-3.5 py-1 text-xs font-medium text-sky-400 md:bg-zinc-900/75 md:backdrop-blur-md">
             <FolderGit2 className="h-3.5 w-3.5" />
             <span>Proyectos Destacados</span>
           </div>

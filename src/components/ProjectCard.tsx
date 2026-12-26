@@ -95,7 +95,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
     <motion.div
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 'some' }}
       transition={{
         duration: 0.55,
         delay: (index % 3) * 0.08,
@@ -120,8 +120,12 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         }}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        style={{ perspective: 1200, WebkitPerspective: 1200 }}
-        className="group h-full min-h-[520px] w-full cursor-pointer select-none focus-visible:outline-none"
+        style={{
+          perspective: 1200,
+          WebkitPerspective: 1200,
+          WebkitTapHighlightColor: 'transparent',
+        }}
+        className="group h-full min-h-[520px] w-full cursor-pointer select-none touch-manipulation focus-visible:outline-none"
       >
         <motion.div
           animate={{ y: [0, -7, 0] }}

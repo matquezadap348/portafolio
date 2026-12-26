@@ -22,6 +22,7 @@ interface SpiderAgent {
 
 const LINE_COUNT = 16
 const CRIMSON_INDICES = new Set([3, 8, 13])
+const MOBILE_CONTOUR_INDICES = [0, 2, 4, 6, 8, 10, 11, 13, 15]
 
 function createContours(): ContourLine[] {
   const contours: ContourLine[] = []
@@ -185,7 +186,8 @@ export function TopographicBackground() {
 
     let width = window.innerWidth
     let height = window.innerHeight
-    let dpr = Math.min(window.devicePixelRatio || 1, 2)
+    let isMobile = width < 768
+    let dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2)
     let animationFrameId = 0
 
     let targetScrollY = window.scrollY
@@ -199,7 +201,7 @@ export function TopographicBackground() {
     let targetMouseStrength = 0
 
     let spiders: SpiderAgent[] = createSpiders(width)
-    let wasDesktop = width >= 768
+    let wasDesktop = !isMobile
 
     const getWaveY = (lineIndex: number, x: number, timeSeconds: number) => {
       const line = contours[lineIndex]
@@ -214,7 +216,7 @@ export function TopographicBackground() {
         Math.cos(x * line.freqB - timeSeconds * (line.speed * 0.7) + line.phase * 0.6) *
           line.amplitudeB
 
-      if (width >= 768 && mouseStrength > 0.01) {
+      if (!isMobile && mouseStrength > 0.01) {
         const radius = 125
         const maxPush = 22
         const dx = x - smoothMouseX
@@ -232,9 +234,12 @@ export function TopographicBackground() {
     }
 
     const drawContours = (timeSeconds: number) => {
-      const step = width < 768 ? 22 : 16
+      const step = isMobile ? 32 : 16
+      const indices = isMobile ? MOBILE_CONTOUR_INDICES : null
+      const count = indices ? indices.length : contours.length
 
-      for (let i = 0; i < contours.length; i += 1) {
+      for (let k = 0; k < count; k += 1) {
+        const i = indices ? indices[k] : k
         const line = contours[i]
 
         context.beginPath()
@@ -256,8 +261,8 @@ export function TopographicBackground() {
     }
 
     const updateAndDrawSpiders = (timeSeconds: number, dtSeconds: number) => {
-      const trailLength = 156
-      const segments = 24
+      const trailLength = isMobile ? 120 : 156
+      const segments = isMobile ? 14 : 24
       const segmentStep = trailLength / segments
 
       for (let s = 0; s < spiders.length; s += 1) {
@@ -307,7 +312,8 @@ export function TopographicBackground() {
     const resize = () => {
       width = window.innerWidth
       height = window.innerHeight
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      isMobile = width < 768
+      dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2)
 
       canvas.width = Math.floor(width * dpr)
       canvas.height = Math.floor(height * dpr)
@@ -316,7 +322,7 @@ export function TopographicBackground() {
 
       context.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-      const isDesktop = width >= 768
+      const isDesktop = !isMobile
       if (isDesktop !== wasDesktop) {
         wasDesktop = isDesktop
         spiders = createSpiders(width)
@@ -333,7 +339,7 @@ export function TopographicBackground() {
     }
 
     const handleMouseMove = (event: MouseEvent) => {
-      if (window.innerWidth < 768) {
+      if (isMobile) {
         return
       }
       targetMouseX = event.clientX
@@ -363,16 +369,31 @@ export function TopographicBackground() {
 
     const startTime = performance.now()
     let lastTime = startTime
+    let lastRenderTime = startTime
 
     const animate = (now: number) => {
+      if (document.hidden) {
+        animationFrameId = 0
+        return
+      }
+
+      const minInterval = isMobile ? 33 : 0
+      if (minInterval > 0 && now - lastRenderTime < minInterval) {
+        animationFrameId = requestAnimationFrame(animate)
+        return
+      }
+
       const elapsed = (now - startTime) * 0.001
       const dtSeconds = Math.min((now - lastTime) * 0.001, 0.05)
       lastTime = now
+      lastRenderTime = now
 
       smoothScrollY += (targetScrollY - smoothScrollY) * 0.08
-      smoothMouseX += (targetMouseX - smoothMouseX) * 0.1
-      smoothMouseY += (targetMouseY - smoothMouseY) * 0.1
-      mouseStrength += (targetMouseStrength - mouseStrength) * 0.08
+      if (!isMobile) {
+        smoothMouseX += (targetMouseX - smoothMouseX) * 0.1
+        smoothMouseY += (targetMouseY - smoothMouseY) * 0.1
+        mouseStrength += (targetMouseStrength - mouseStrength) * 0.08
+      }
 
       context.clearRect(0, 0, width, height)
       drawContours(elapsed)
@@ -381,10 +402,30 @@ export function TopographicBackground() {
       animationFrameId = requestAnimationFrame(animate)
     }
 
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (animationFrameId) {
+          cancelAnimationFrame(animationFrameId)
+          animationFrameId = 0
+        }
+        return
+      }
+
+      lastTime = performance.now()
+      lastRenderTime = lastTime
+      if (!animationFrameId) {
+        animationFrameId = requestAnimationFrame(animate)
+      }
+    }
+
+    document.addEventListener('visibilitychange', handleVisibilityChange)
     animationFrameId = requestAnimationFrame(animate)
 
     return () => {
-      cancelAnimationFrame(animationFrameId)
+      if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId)
+      }
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
       window.removeEventListener('resize', resize)
       window.removeEventListener('scroll', handleScroll)
       window.removeEventListener('mousemove', handleMouseMove)
