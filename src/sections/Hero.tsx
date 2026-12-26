@@ -1,6 +1,5 @@
-import { type MouseEvent, useEffect, useRef, useState } from 'react'
+import { type MouseEvent, useEffect, useState } from 'react'
 import {
-  animate,
   AnimatePresence,
   motion,
   useMotionTemplate,
@@ -70,9 +69,8 @@ function MiniBarcode() {
 
 function DeveloperCard() {
   const [rotationY, setRotationY] = useState(0)
-  const hasClickedRef = useRef(false)
+  const [hasClicked, setHasClicked] = useState(false)
 
-  const flipY = useMotionValue(0)
   const mouseX = useMotionValue(0.5)
   const mouseY = useMotionValue(0.5)
 
@@ -80,51 +78,27 @@ function DeveloperCard() {
   const smoothY = useSpring(mouseY, { stiffness: 180, damping: 22, mass: 0.45 })
 
   const tiltX = useTransform(smoothY, [0, 1], [10, -10])
-  const tiltY = useTransform(smoothX, [0, 1], [-10, 10])
-  const combinedRotateY = useTransform([flipY, tiltY], ([base, tilt]) => {
-    return Number(base) + Number(tilt)
-  })
 
   const glareX = useTransform(smoothX, [0, 1], [0, 100])
   const glareY = useTransform(smoothY, [0, 1], [0, 100])
   const glareBackground = useMotionTemplate`radial-gradient(320px circle at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.13), rgba(0, 102, 255, 0.1) 40%, transparent 72%)`
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
+
     const timerId = window.setTimeout(() => {
-      if (!hasClickedRef.current) {
-        setRotationY(360)
-      }
-    }, 500)
+      setRotationY((prev) => (prev === 0 ? 360 : prev))
+    }, 350)
 
     return () => {
       window.clearTimeout(timerId)
     }
   }, [])
 
-  useEffect(() => {
-    if (rotationY === 0) {
-      return
-    }
-
-    const controls = hasClickedRef.current
-      ? animate(flipY, rotationY, {
-          type: 'spring',
-          stiffness: 260,
-          damping: 24,
-          mass: 0.8,
-        })
-      : animate(flipY, rotationY, {
-          duration: 1.4,
-          ease: [0.22, 1, 0.36, 1],
-        })
-
-    return () => {
-      controls.stop()
-    }
-  }, [flipY, rotationY])
-
   const handleToggleFlip = () => {
-    hasClickedRef.current = true
+    setHasClicked(true)
     setRotationY((prev) => prev + 180)
   }
 
@@ -181,9 +155,15 @@ function DeveloperCard() {
           className="relative w-full will-change-transform"
         >
           <motion.div
+            initial={{ rotateY: 0 }}
+            animate={{ rotateY: rotationY }}
+            transition={
+              hasClicked
+                ? { type: 'spring', stiffness: 260, damping: 24, mass: 0.8 }
+                : { type: 'spring', stiffness: 120, damping: 18, mass: 0.9 }
+            }
             style={{
               rotateX: tiltX,
-              rotateY: combinedRotateY,
               transformStyle: 'preserve-3d',
               WebkitTransformStyle: 'preserve-3d',
             }}
