@@ -8,8 +8,10 @@ import {
   useTransform,
 } from 'framer-motion'
 import {
+  BookOpen,
   CalendarCheck2,
   CheckCircle2,
+  ExternalLink,
   Gamepad2,
   Layers,
   RotateCw,
@@ -23,6 +25,7 @@ interface ProjectCardProps {
 }
 
 const iconMap: Record<ProjectIconName, typeof Layers> = {
+  book: BookOpen,
   layers: Layers,
   calendar: CalendarCheck2,
   sparkles: Sparkles,
@@ -98,7 +101,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       viewport={{ once: true, amount: 'some' }}
       transition={{
         duration: 0.55,
-        delay: (index % 3) * 0.08,
+        delay: (index % 2) * 0.08,
         ease: [0.22, 1, 0.36, 1],
       }}
       className="h-full"
@@ -215,10 +218,17 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
                   <div className="flex items-center justify-between border-t border-white/10 pt-3.5 text-xs">
                     <span
-                      className={`font-mono text-[11px] font-medium ${
-                        project.scope === 'Proyecto de Título' ? 'text-rose-400' : 'text-zinc-400'
+                      className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-medium ${
+                        project.scope === 'Proyecto de Título'
+                          ? 'text-rose-400'
+                          : project.scope === 'En Producción'
+                            ? 'text-sky-400'
+                            : 'text-zinc-400'
                       }`}
                     >
+                      {project.scope === 'En Producción' && (
+                        <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+                      )}
                       {project.scope}
                     </span>
                     <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-400 transition-colors duration-300 group-hover:text-sky-300">
@@ -287,10 +297,25 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between border-t border-white/10 pt-3">
-                <span className="font-mono text-[11px] text-zinc-500">
-                  {project.stack.slice(0, 3).join(' · ')}
-                </span>
+              <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-3">
+                {project.liveUrl ? (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(event) => event.stopPropagation()}
+                    className={`inline-flex items-center gap-1.5 rounded-full border border-sky-400/35 bg-blue-500/15 px-3.5 py-1.5 text-xs font-semibold text-sky-300 transition-colors hover:border-sky-400/60 hover:bg-blue-500/25 hover:text-white ${
+                      isFlipped ? 'pointer-events-auto' : 'pointer-events-none'
+                    }`}
+                  >
+                    <span>Ver en Vivo</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                ) : (
+                  <span className="font-mono text-[11px] text-zinc-500">
+                    {project.stack.slice(0, 3).join(' · ')}
+                  </span>
+                )}
                 <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-sky-300">
                   <RotateCw className="h-3.5 w-3.5" />
                   <span>Click para volver</span>

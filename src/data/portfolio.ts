@@ -1,4 +1,4 @@
-export type ProjectIconName = 'layers' | 'calendar' | 'sparkles' | 'gamepad'
+export type ProjectIconName = 'book' | 'layers' | 'calendar' | 'sparkles' | 'gamepad'
 
 export type SkillIconName = 'server' | 'layout' | 'database' | 'terminal'
 
@@ -47,8 +47,8 @@ export interface Project {
   stack: string[]
   accent: string
   icon: ProjectIconName
-  githubUrl: string
-  demoUrl: string
+  githubUrl?: string
+  liveUrl?: string
   featured: boolean
 }
 
@@ -164,6 +164,27 @@ export const experiences: ExperienceItem[] = [
 
 export const projects: Project[] = [
   {
+    id: 'sketchweb',
+    title: 'SketchWeb',
+    category: 'Web App',
+    scope: 'En Producción',
+    year: '2026',
+    summary:
+      'Plataforma web minimalista en producción para archivar, personalizar y compartir sketchbooks físicos escaneados.',
+    description:
+      'Plataforma web minimalista en producción para archivar, personalizar y compartir sketchbooks físicos escaneados. Incluye lectura a doble página, zoom fluido, gestos táctiles móviles, stickers personalizables en portadas y autenticación con Google OAuth.',
+    highlights: [
+      'Lectura a doble página con zoom fluido y gestos táctiles optimizados para móvil.',
+      'Stickers personalizables en portadas y persistencia segura con Supabase.',
+      'Autenticación con Google OAuth y despliegue continuo en producción con Vercel.',
+    ],
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase', 'Vercel'],
+    accent: 'from-rose-500/25 via-blue-600/20 to-zinc-900/90',
+    icon: 'book',
+    liveUrl: 'https://sketchbook-web.vercel.app',
+    featured: true,
+  },
+  {
     id: 'vortex',
     title: 'VORTEX',
     category: 'Full-Stack',
@@ -181,7 +202,6 @@ export const projects: Project[] = [
     accent: 'from-blue-600/30 via-sky-500/15 to-zinc-900/90',
     icon: 'layers',
     githubUrl: 'https://github.com/matquezadap348',
-    demoUrl: '',
     featured: true,
   },
   {
@@ -202,7 +222,6 @@ export const projects: Project[] = [
     accent: 'from-cyan-500/25 via-blue-500/20 to-zinc-900/90',
     icon: 'calendar',
     githubUrl: 'https://github.com/matquezadap348',
-    demoUrl: '',
     featured: true,
   },
   {
@@ -223,7 +242,6 @@ export const projects: Project[] = [
     accent: 'from-sky-500/25 via-blue-600/20 to-zinc-900/90',
     icon: 'sparkles',
     githubUrl: 'https://github.com/matquezadap348',
-    demoUrl: '',
     featured: true,
   },
 ]
